@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.5-alpha - 2026-12-16
+
+Alpha: tested with simulated hardware only.
+
 - Fix: VSCPRead failed at once with a timeout of four seconds or more (vscp_sem_wait refuses such waits); it now waits in parts.
 - Fix: 32-bit builds (armhf) use 64-bit file offsets, so listing a folder with large inode numbers does not fail.
 
