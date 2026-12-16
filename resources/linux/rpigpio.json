@@ -1,0 +1,58 @@
+{
+    "debug" : false,
+    "write" : false,
+    "rx-filter" : "0,0,0,-,0,0,0,-",
+    "max-queue-size" : 32000,
+    "chip" : "auto",
+    "zone" : 0,
+    "subzone" : 0,
+    "control-events" : true,
+    "report-state" : true,
+    "report-on-start" : false,
+    "dm-own-events" : true,
+    "inputs" : [
+      {
+        "name" : "button",
+        "pin" : 17,
+        "index" : 0,
+        "bias" : "pull-up",
+        "active-low" : true,
+        "edge" : "both",
+        "debounce" : 10,
+        "report-interval" : 0
+      }
+    ],
+    "outputs" : [
+      {
+        "name" : "relay",
+        "pin" : 27,
+        "index" : 0,
+        "active-low" : false,
+        "drive" : "push-pull",
+        "initial-state" : "off",
+        "close-state" : "off"
+      },
+      {
+        "name" : "led",
+        "pin" : 22,
+        "index" : 1,
+        "initial-state" : "off",
+        "close-state" : "leave"
+      }
+    ],
+    "pwm" : [],
+    "dm" : [
+      { "class" : 20, "type" : 3, "index" : 0, "action" : "toggle", "target" : "led" }
+    ],
+    "logging" : {
+      "console-enable-log": false,
+      "console-log-level" : "info",
+      "console-pattern" : "[vscpl2drv-rpigpio %c] [%^%l%$] %v",
+      "file-enable-log": true,
+      "file-log-level" : "info",
+      "file-pattern" : "[vscpl2drv-rpigpio %c] [%^%l%$] %v",
+      "file-path" : "/var/log/vscp/vscpl2drv-rpigpio.log",
+      "file-max-size" : 5242880,
+      "file-max-files" : 7
+    }
+}
