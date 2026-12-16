@@ -64,6 +64,10 @@ add_subdirectory(man)
 
 ## --- C++20 build flags ---
 set(CMAKE_CXX_STANDARD 20)
+
+# 64-bit file offsets and inode numbers on 32-bit systems (armhf): without
+# them reading a folder whose entries have large inode numbers fails
+add_compile_definitions(_FILE_OFFSET_BITS=64)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS ON)
 

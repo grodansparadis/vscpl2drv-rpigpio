@@ -270,16 +270,24 @@ VSCPRead(long handle, vscpEvent *pEvent, unsigned long timeout)
   }
 
   // vscp_sem_wait returns 0 when an event is there. A timeout is -1 with
-  // errno ETIMEDOUT on Linux, but ETIMEDOUT itself on Windows.
-  rv = vscp_sem_wait(&pdrvObj->m_semReceiveQueue, timeout);
-  if (ETIMEDOUT == rv) {
-    return CANAL_ERROR_TIMEOUT;
-  }
-  if (0 != rv) {
-    if (ETIMEDOUT == errno) {
+  // errno ETIMEDOUT on Linux, but ETIMEDOUT itself on Windows. It refuses
+  // waits of four seconds or more, so a long timeout is waited for in parts.
+  unsigned long left = timeout;
+  for (;;) {
+    uint32_t part = (left > 1000) ? 1000 : static_cast<uint32_t>(left);
+    errno         = 0;
+    rv            = vscp_sem_wait(&pdrvObj->m_semReceiveQueue, part);
+    bool bTimeout = (ETIMEDOUT == rv) || ((0 != rv) && (ETIMEDOUT == errno));
+    if (!bTimeout) {
+      break;
+    }
+    if (left <= part) {
       return CANAL_ERROR_TIMEOUT;
     }
-    else if (EINTR == errno) {
+    left -= part;
+  }
+  if (0 != rv) {
+    if (EINTR == errno) {
       spdlog::error("[vscpl2drv-rpigpio] Interrupted by a signal handler");
       return CANAL_ERROR_INTERNAL;
     }

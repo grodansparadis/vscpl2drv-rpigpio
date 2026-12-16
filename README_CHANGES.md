@@ -7,6 +7,9 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Fix: VSCPRead failed at once with a timeout of four seconds or more (vscp_sem_wait refuses such waits); it now waits in parts.
+- Fix: 32-bit builds (armhf) use 64-bit file offsets, so listing a folder with large inode numbers does not fail.
+
 ## v2026.12.3-alpha - 2026-12-16
 
 First alpha of the rewritten driver: tested with simulated hardware only, not yet on a Raspberry Pi with real hardware.
