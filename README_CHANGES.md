@@ -7,6 +7,10 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+## v2026.12.3-alpha - 2026-12-16
+
+First alpha of the rewritten driver: tested with simulated hardware only, not yet on a Raspberry Pi with real hardware.
+
 - The driver is rewritten for Linux on the Raspberry Pi 1-5 (32-bit and 64-bit) and other Linux computers. It uses the kernel's GPIO character device (uAPI v2) and the PWM sysfs interface instead of pigpio, so it also works on the Pi 5.
 - Inputs: bias, active low, debounce and edge events from the kernel (event driven, no polling), with the edge's time stamp; periodic state reports.
 - Outputs: CLASS1.CONTROL TurnOn, TurnOff, Toggle state, Timed pulse on/off and Sync, by index, zone and subzone, or CLASS2.LEVEL1.CONTROL with the driver's GUID; push-pull, open drain or open source; initial and close state.
