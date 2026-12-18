@@ -7,6 +7,7 @@ tagged, rename **Unreleased** to the version and date, and start a new
 
 ## Unreleased
 
+- Docs: install with apt from the VSCP apt repository, https://apt.vscp.org
 ## v2026.12.5-alpha - 2026-12-16
 
 Alpha: tested with simulated hardware only.
